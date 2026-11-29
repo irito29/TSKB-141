@@ -13,6 +13,7 @@ int getInt();
 int main()
 {
     int countnumber = 0;
+    printf("введите число\n");
     int n = getInt();
     while(n != 0)
     {
@@ -20,7 +21,7 @@ int main()
         n /= 10;
         
     }
-    printf("%d", countnumber);
+    printf("количество цифр: %d\n", countnumber);
     return 0;
 }
 int getInt()
