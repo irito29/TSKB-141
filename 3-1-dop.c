@@ -5,6 +5,10 @@
  * @return считанное значение
  */
 int getInt();
+/**
+ * @breif проверяет то что число больше 0, если не больше выводит ошибку, выходит из программы
+ */
+void checkInt(const int d);
 
 /**
  * @brief точка входа в программу
@@ -13,19 +17,21 @@ int getInt();
 int main()
 {
     int countnumber = 0;
-    printf("введите число\n");
     int n = getInt();
+    checkInt(n);
     while(n != 0)
     {
         countnumber +=1;
         n /= 10;
         
     }
-    printf("количество цифр: %d\n", countnumber);
+    printf("количество цифр в числе: %d", countnumber);
     return 0;
 }
 int getInt()
     {
+    
+    printf("введите число.\n");
     int value = 0;
     if (scanf("%d", &value) != 1)
     {
@@ -35,3 +41,10 @@ int getInt()
     return value;
 }
 
+void checkInt(const int d)
+{
+    if (d <= 0){
+        printf("ошибка. число должено быть больше 0");
+        exit(1);
+    }
+}
