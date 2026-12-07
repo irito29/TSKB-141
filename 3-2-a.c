@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 /**
  * @brief считывает значение с клавиатуры
  * @return считанное значение
@@ -32,19 +33,18 @@ int main()
 double find_sum(const int n)
 {
     double sum = 0.0;
-    double factorial = 1.0;
-    int  degree = -1;
-    
+    double element = -8.0;         
+
     for (int k = 1; k <= n; k++)
     {
-        factorial *= k;
-        double km1 = k + 1;
-        double num = km1 * km1 * km1;
-        double element = degree * num / factorial;
-        sum += element;
-        degree *= -1;
+        sum += element;            
+
+        
+        double kp1 = k + 1;
+        double kp2 = k + 2;
+        element *= -1 * pow(kp2,3) / pow(kp1,4);
     }
-    
+
     return sum;
 }
 int getInt()

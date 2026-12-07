@@ -37,14 +37,16 @@ double findSum(const double e)
     double element = -8.0;
     
     while (fabs(element) >= e)
-    {
-        sum += element;
-        double k_plus_1 = k + 1.0;
-        double k_plus_2 = k + 2.0;
-        element = element * (-1.0) * (k_plus_2 * k_plus_2 * k_plus_2) / (k_plus_1 * k_plus_1 * k_plus_1 * k_plus_1);
+   {
+        sum += element;            
+
         
+        double kp1 = k + 1;
+        double kp2 = k + 2;
+        element *= -1 * pow(kp2,3) / pow(kp1,4);
         k++;
     }
+
     
     return sum;
 }
