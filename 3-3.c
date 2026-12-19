@@ -65,7 +65,14 @@ int main()
     printf("x\t\t\t\tY\t\t\t\ts\n");
     for (double x = start; x <= end + DBL_EPSILON; x += step)
     {
-        printf("%lf\t\t\t%lf\t\t\t%lf\n", x, Y(x), S(x, e));
+        if (fabs(x) > 1.0)
+        {
+            printf("%lf\t\t\t%lf\t\t\tряд расходится (|x| > 1)\n", x, Y(x));
+        }
+        else
+        {
+            printf("%lf\t\t\t%lf\t\t\t%lf\n", x, Y(x), S(x, e));
+        }
     }
     return 0;
 }
